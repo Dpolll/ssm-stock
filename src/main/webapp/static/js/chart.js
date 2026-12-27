@@ -195,6 +195,16 @@
           return;
         }
         titleEl.textContent = j.data.code + '  ' + j.data.name;
+        var bars = j.data.kline || [];
+        var subEl = document.getElementById('stock-sub');
+        if (subEl && bars.length) {
+          var lastBar = bars[bars.length - 1];
+          var prevBar = bars.length > 1 ? bars[bars.length - 2] : null;
+          var pct = prevBar ? (lastBar.close - prevBar.close) / prevBar.close * 100 : 0;
+          subEl.textContent = '最新 ' + Number(lastBar.close).toFixed(2) + '   ' +
+            (pct > 0 ? '+' : '') + pct.toFixed(2) + '%';
+          subEl.className = 'chart-sub ' + (pct > 0 ? 'up' : (pct < 0 ? 'down' : 'flat'));
+        }
         render(j.data);
       })
       .catch(function (e) {

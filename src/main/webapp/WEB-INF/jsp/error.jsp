@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <title>出错了</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/app.css">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/app.css?v=2">
 </head>
 <body class="login-body">
 <div class="login-card">

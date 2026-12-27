@@ -37,4 +37,21 @@
   <select id="selectMaxDate" resultType="java.time.LocalDate">
     SELECT MAX(trade_date) FROM stock_daily
   </select>
+
+  <!-- 最新交易日全市场快照（首页统计 / 涨跌榜） -->
+  <select id="selectLatestQuotes" resultType="Quote">
+    SELECT s.code, s.name, d.close, d.pct_chg, d.volume, d.amount, d.trade_date
+    FROM stock_daily d
+    JOIN stock s ON s.code = d.code
+    WHERE d.trade_date = (SELECT MAX(trade_date) FROM stock_daily)
+    ORDER BY s.code
+  </select>
+
+  <!-- 选股候选：最近 days 天的全部日线（只取计算要用的列） -->
+  <select id="selectForScreen" resultType="StockDaily">
+    SELECT code, trade_date, close, volume, pct_chg
+    FROM stock_daily
+    WHERE trade_date &gt;= DATE_SUB((SELECT MAX(trade_date) FROM stock_daily), INTERVAL #{days} DAY)
+    ORDER BY code, trade_date
+  </select>
 </mapper>

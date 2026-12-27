@@ -1,5 +1,6 @@
 package com.campus.stock.mapper;
 
+import com.campus.stock.entity.Quote;
 import com.campus.stock.entity.StockDaily;
 import org.apache.ibatis.annotations.Param;
 
@@ -17,4 +18,10 @@ public interface StockDailyMapper {
     int countAll();
 
     LocalDate selectMaxDate();
+
+    /** 最新交易日的全部行情快照（沪深 300 只，含名称）——首页统计、涨跌幅榜用。 */
+    List<Quote> selectLatestQuotes();
+
+    /** 最近 days 个自然日内的全部日线（只有 code / trade_date / close / volume）——选股筛选用。 */
+    List<StockDaily> selectForScreen(@Param("days") int days);
 }

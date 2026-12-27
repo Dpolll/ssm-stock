@@ -1,0 +1,16 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="topbar">
+  <a class="brand" href="${pageContext.request.contextPath}/index">SSM<em>·</em>股票分析</a>
+  <nav class="nav">
+    <a class="${nav eq 'index' ? 'on' : ''}" href="${pageContext.request.contextPath}/index">行情</a>
+    <a class="${nav eq 'screen' ? 'on' : ''}" href="${pageContext.request.contextPath}/screen">选股</a>
+    <a class="${nav eq 'watchlist' ? 'on' : ''}" href="${pageContext.request.contextPath}/watchlist">自选</a>
+    <c:if test="${sessionScope.loginUser.role eq 'ADMIN'}">
+      <a class="${nav eq 'admin' ? 'on' : ''}" href="${pageContext.request.contextPath}/admin">后台</a>
+    </c:if>
+  </nav>
+  <div class="userbox">
+    <span><c:out value="${sessionScope.loginUser.username}"/> · ${sessionScope.loginUser.role}</span>
+    <a href="${pageContext.request.contextPath}/logout">退出</a>
+  </div>
+</div>

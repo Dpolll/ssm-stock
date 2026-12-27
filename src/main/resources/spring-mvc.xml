@@ -28,6 +28,8 @@
     <mvc:interceptor>
       <mvc:mapping path="/api/**"/>
       <mvc:mapping path="/chart"/>
+      <mvc:mapping path="/screen"/>
+      <mvc:mapping path="/watchlist"/>
       <mvc:mapping path="/admin/**"/>
       <bean class="com.campus.stock.interceptor.AuthInterceptor"/>
     </mvc:interceptor>
