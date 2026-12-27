@@ -27,4 +27,11 @@
     SELECT id, started_at, finished_at, total, ok, failed, status, message
     FROM fetch_task ORDER BY id DESC LIMIT #{limit}
   </select>
+
+  <!-- 启动清理：遗留的 RUNNING 任务置 FAILED -->
+  <update id="failStuck">
+    UPDATE fetch_task
+    SET finished_at = NOW(), status = 'FAILED', message = #{message}
+    WHERE status = 'RUNNING'
+  </update>
 </mapper>

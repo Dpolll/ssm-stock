@@ -17,4 +17,7 @@ public interface FetchTaskMapper {
     FetchTask latest();
 
     List<FetchTask> list(@Param("limit") int limit);
+
+    /** 启动清理：把所有 RUNNING 的僵尸任务置为 FAILED。 */
+    int failStuck(@Param("message") String message);
 }
