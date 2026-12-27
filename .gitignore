@@ -1,0 +1,28 @@
+# ---- Maven 产物 ----
+target/
+build/
+
+# ---- 日志 / 临时文件 ----
+*.log
+build_out.txt
+docx_dump.txt
+docx_inspect.txt
+
+# ---- IDE ----
+.idea/
+*.iml
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- 实训报告相关脚本与截图（不属于项目本体） ----
+scripts/fill_shixun1.py
+scripts/patch_jdk21_docx.py
+scripts/dump_docx.py
+scripts/inspect_docx_xml.py
+scripts/peek_*.py
+scripts/verify_shixun1.py
+scripts/check_*.py
+scripts/shixun1*.png
+scripts/crop_p3.png

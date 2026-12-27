@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.stock.mapper.WatchlistMapper">
+
+  <select id="listByUser" resultType="Stock">
+    SELECT s.code, s.name, s.market, s.industry, s.is_hs300 AS hs300
+    FROM watchlist w
+    JOIN stock s ON s.code = w.code
+    WHERE w.user_id = #{userId}
+    ORDER BY w.sort_no, w.id
+  </select>
+
+  <insert id="add">
+    INSERT IGNORE INTO watchlist (user_id, code) VALUES (#{userId}, #{code})
+  </insert>
+
+  <delete id="remove">
+    DELETE FROM watchlist WHERE user_id = #{userId} AND code = #{code}
+  </delete>
+</mapper>

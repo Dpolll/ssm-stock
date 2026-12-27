@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.stock.mapper.StockDailyMapper">
+
+  <!-- 批量 upsert：一只股票 500 根日线一条 SQL 打进去。
+       ON DUPLICATE KEY UPDATE 覆盖旧值 —— 前复权历史会随除权变化，所以每次全量重抓。 -->
+  <insert id="batchUpsert">
+    INSERT INTO stock_daily (code, trade_date, open, high, low, close, volume, amount, pct_chg)
+    VALUES
+    <foreach collection="list" item="it" separator=",">
+      (#{it.code}, #{it.tradeDate}, #{it.open}, #{it.high}, #{it.low}, #{it.close},
+       #{it.volume}, #{it.amount}, #{it.pctChg})
+    </foreach>
+    ON DUPLICATE KEY UPDATE
+      open = VALUES(open), high = VALUES(high), low = VALUES(low), close = VALUES(close),
+      volume = VALUES(volume), amount = VALUES(amount), pct_chg = VALUES(pct_chg)
+  </insert>
+
+  <!-- 取最近 limit 根，按时间升序返回（子查询里 DESC + LIMIT，外层再升序） -->
+  <select id="selectByCode" resultType="StockDaily">
+    SELECT code, trade_date, open, high, low, close, volume, amount, pct_chg
+    FROM (
+      SELECT code, trade_date, open, high, low, close, volume, amount, pct_chg
+      FROM stock_daily
+      WHERE code = #{code}
+      ORDER BY trade_date DESC
+      LIMIT #{limit}
+    ) t
+    ORDER BY trade_date ASC
+  </select>
+
+  <select id="countAll" resultType="int">
+    SELECT COUNT(*) FROM stock_daily
+  </select>
+
+  <select id="selectMaxDate" resultType="java.time.LocalDate">
+    SELECT MAX(trade_date) FROM stock_daily
+  </select>
+</mapper>
